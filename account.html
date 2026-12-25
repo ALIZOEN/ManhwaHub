@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f"><title>حساب کاربری | ManhwaHub</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="style.css?v=8.1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body class="account-page">
+  <header class="main-header"><div class="header-container"><a href="index.html" class="site-logo" aria-label="ManhwaHub">Manhwa<span>Hub</span></a><a class="account-home-link" href="index.html" aria-label="بازگشت به کتابخانه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a></div></header>
+  <main class="account-shell"><section class="account-card" aria-labelledby="account-title">
+    <div class="account-brand-mark"><span>M</span></div><p class="eyebrow">حساب ManhwaHub</p>
+    <h1 id="account-title">به دنیای داستان‌ها وارد شو</h1>
+    <p class="account-intro">برای نگهداری علاقه‌مندی‌ها و تجربه مطالعه، وارد شو یا حساب بساز.</p>
+    <div id="account-session" class="account-session" hidden>
+      <h2>خوش برگشتی</h2><p id="account-session-email"></p>
+      <form id="account-profile-form" class="account-profile-form">
+        <label for="profile-nickname">نام نمایشی</label>
+        <input id="profile-nickname" type="text" maxlength="24" autocomplete="nickname" required>
+        <button class="account-submit secondary" type="submit">ذخیره پروفایل</button>
+      </form>
+      <button id="account-logout" class="account-submit secondary" type="button">خروج از حساب</button>
+    </div>
+    <div id="account-auth-forms">
+      <div class="account-tabs" role="tablist" aria-label="نوع حساب"><button id="show-signup" class="account-tab active" type="button" role="tab" aria-selected="true">ثبت‌نام</button><button id="show-login" class="account-tab" type="button" role="tab" aria-selected="false">ورود</button></div>
+      <form id="signup-form" novalidate>
+        <div id="signup-email-step"><label for="signup-email">ایمیل</label><input id="signup-email" type="email" autocomplete="email" placeholder="name@example.com" required><button id="signup-continue" class="account-submit" type="button">ادامه</button></div>
+        <div id="signup-password-step" hidden>
+          <div class="email-confirmed"><span>ایمیل حساب</span><strong id="signup-email-preview"></strong><button id="change-signup-email" type="button">تغییر</button></div>
+          <label for="signup-nickname">نام نمایشی</label><input id="signup-nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="نام نمایشی" required>
+          <label for="signup-password">رمز عبور</label><input id="signup-password" type="password" autocomplete="new-password" minlength="8" placeholder="حداقل ۸ نویسه" required>
+          <label for="signup-password-repeat">تکرار رمز عبور</label><input id="signup-password-repeat" type="password" autocomplete="new-password" minlength="8" placeholder="رمز را دوباره وارد کن" required>
+          <label class="account-consent"><input id="signup-terms" type="checkbox" required><span>قوانین استفاده را می‌پذیرم.</span></label>
+          <button class="account-submit" type="submit">ساخت حساب کاربری</button>
+        </div>
+      </form>
+      <form id="login-form" hidden novalidate><label for="login-email">ایمیل</label><input id="login-email" type="email" autocomplete="email" placeholder="name@example.com" required><label for="login-password">رمز عبور</label><input id="login-password" type="password" autocomplete="current-password" placeholder="رمز عبور" required><button class="account-submit" type="submit">ورود به حساب</button><button id="forgot-password" class="account-text-button" type="button">فراموشی رمز عبور</button></form>
+      <form id="reset-password-form" hidden novalidate><label for="new-password">رمز عبور جدید</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" required><label for="new-password-repeat">تکرار رمز جدید</label><input id="new-password-repeat" type="password" autocomplete="new-password" minlength="8" required><button class="account-submit" type="submit">ذخیره رمز جدید</button></form>
+    </div>
+    <p id="account-message" class="account-message" role="status" aria-live="polite"></p>
+  </section></main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="backend-config.js?v=8.1.0"></script><script src="backend.js?v=8.1.0"></script>
+  <script src="auth.js?v=8.1.0"></script>
+</body></html>

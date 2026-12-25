@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f"><meta name="description" content="معرفی و مطالعه مانهوا در ManhwaHub."><meta property="og:title" content="جزئیات مانهوا | ManhwaHub"><meta property="og:description" content="معرفی و مطالعه مانهوا در ManhwaHub."><meta property="og:type" content="website"><title>جزئیات مانهوا | ManhwaHub</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="style.css?v=8.1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <header class="main-header"><div class="header-container"><a href="index.html" class="site-logo" aria-label="ManhwaHub">Manhwa<span>Hub</span></a></div></header>
+  <main class="details-container" id="details-root">
+    <section class="details-layout">
+      <div class="details-cover"><img id="manhwa-cover" src="images/cover-placeholder.svg" alt="کاور مانهوا"></div>
+      <div class="details-copy">
+        <span class="eyebrow">معرفی اثر</span>
+        <h1 id="details-title"></h1>
+        <p class="english-title" id="details-english"></p>
+        <div id="details-status" class="details-status"></div>
+        <div id="details-genres" class="details-genres"></div>
+        <div id="details-stats" class="details-stats" aria-label="اطلاعات مانهوا"></div>
+        <section class="description-box"><h2>خلاصه داستان</h2><p id="details-description"></p></section>
+        <div class="details-actions">
+          <a id="start-reading" class="start-reading-button" href="#">شروع مطالعه</a>
+          <button id="favorite-toggle" class="favorite-heart" type="button" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false" title="افزودن به علاقه‌مندی‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapters-section">
+      <div class="chapters-heading"><div><span class="eyebrow">فهرست قسمت‌ها</span><h2>چپترها</h2></div>
+        <div class="chapter-tools">
+          <label class="chapter-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="chapter-search" type="search" inputmode="numeric" placeholder="شماره چپتر..." aria-label="جستجو بر اساس شماره چپتر"></label>
+          <select id="chapter-sort" aria-label="مرتب‌سازی چپترها"><option value="desc">جدیدترین اول</option><option value="asc">قدیمی‌ترین اول</option></select>
+        </div>
+      </div>
+      <div id="chapter-groups" class="chapter-groups" aria-label="گروه‌بندی چپترها"></div>
+      <p id="chapter-search-status" class="muted chapter-status" aria-live="polite"></p>
+      <div id="chapters-list" class="chapters-list"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="backend-config.js?v=8.1.0"></script><script src="backend.js?v=8.1.0"></script>
+  <script src="site-config.js?v=8.1.0"></script><script src="app.js?v=8.1.0"></script>
+</body>
+</html>

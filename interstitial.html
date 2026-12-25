@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        ManhwaHub | انتقال
+    </title>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <link
+        rel="stylesheet"
+        href="style.css?v=8.1.0"
+    >
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+
+<body class="interstitial-body">
+
+
+<main
+    id="interstitial"
+    class="interstitial"
+>
+
+
+    <div class="interstitial-ad">
+
+        <span>
+            جایگاه تبلیغات China Daily
+        </span>
+
+    </div>
+
+
+
+    <div class="transfer-box">
+
+
+        <div class="transfer-loader"></div>
+
+
+        <h1 id="transfer-title">
+            در حال انتقال...
+        </h1>
+
+
+        <p id="transfer-text">
+            لطفاً ۱۰ ثانیه صبر کنید
+        </p>
+
+
+        <div class="progress-container">
+
+            <div
+                id="progress"
+                class="progress"
+            ></div>
+
+        </div>
+
+
+        <a
+            id="continue-button"
+            class="continue-button"
+            href="#"
+        >
+            ادامه
+        </a>
+
+
+    </div>
+
+
+</main>
+
+
+
+<script>
+// همان صفحه انتقال ارسالی کاربر؛ مقصد فقط از روی شناسه و چپتر معتبر کتابخانه تعیین می‌شود.
+(() => {
+  "use strict";
+  const params = new URLSearchParams(window.location.search);
+  const manhwa = params.get("manhwa") || "";
+  const chapter = Number.parseInt(params.get("chapter"), 10);
+  const continueButton = document.getElementById("continue-button");
+  const title = document.getElementById("transfer-title");
+  const text = document.getElementById("transfer-text");
+  const progress = document.getElementById("progress");
+  const loader = document.querySelector(".transfer-loader");
+  const interstitial = document.getElementById("interstitial");
+
+  function fail(message) {
+    title.textContent = "مقصد انتقال معتبر نیست";
+    text.textContent = message;
+    if (loader) loader.hidden = true;
+    continueButton.hidden = true;
+  }
+
+  async function begin() {
+    if (!/^[a-z0-9-]+$/i.test(manhwa) || !Number.isInteger(chapter) || chapter < 1) {
+      fail("شناسه اثر یا شماره چپتر معتبر نیست.");
+      return;
+    }
+
+    let catalog;
+    try {
+      const response = await fetch("data/manhwas.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("catalog");
+      catalog = await response.json();
+    } catch (error) {
+      fail("اطلاعات مقصد بارگذاری نشد. صفحه را دوباره باز کن.");
+      return;
+    }
+
+    const work = catalog[manhwa];
+    if (!work || !Array.isArray(work.chapters) || !work.chapters.map(Number).includes(chapter)) {
+      fail("چپتر انتخاب‌شده در فهرست این مانهوا وجود ندارد.");
+      return;
+    }
+
+    const nextUrl = `reader.html?manhwa=${encodeURIComponent(manhwa)}&chapter=${encodeURIComponent(chapter)}`;
+    continueButton.href = nextUrl;
+    continueButton.style.pointerEvents = "none";
+    continueButton.classList.add("disabled");
+
+    let seconds = 10;
+    text.textContent = `لطفاً ${seconds} ثانیه صبر کنید`;
+    progress.style.width = "0%";
+
+    const timer = window.setInterval(() => {
+      seconds -= 1;
+      progress.style.width = `${((10 - seconds) / 10) * 100}%`;
+
+      if (seconds > 0) {
+        text.textContent = `لطفاً ${seconds} ثانیه صبر کنید`;
+        return;
+      }
+
+      window.clearInterval(timer);
+      interstitial.classList.add("ready");
+      if (loader) loader.hidden = true;
+      continueButton.style.pointerEvents = "auto";
+      continueButton.classList.remove("disabled");
+      continueButton.textContent = "ورود به Chapter بعدی →";
+      text.textContent = "انتقال آماده است";
+
+      // مقصد یک ثانیه بعد از پایان شمارش معکوس باز می‌شود.
+      window.setTimeout(() => { window.location.href = nextUrl; }, 1000);
+    }, 1000);
+
+    continueButton.addEventListener("click", event => {
+      if (continueButton.classList.contains("disabled")) event.preventDefault();
+    });
+  }
+
+  begin();
+})();
+</script>
+
+
+</body>
+
+</html>
