@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <meta name="description" content="ManhwaHub؛ کتابخانه‌ای برای کشف و مطالعه مانهوا به زبان فارسی.">
+  <title>ManhwaHub | دنیای مانهوا</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="style.css?v=8.1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-container">
+      <a href="index.html" class="site-logo" aria-label="ManhwaHub">Manhwa<span>Hub</span></a>
+      <button class="search-toggle icon-button" id="search-toggle" type="button" aria-label="باز کردن جستجو" aria-expanded="false" aria-controls="search-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div>
+    <div class="hero-content">
+      <p>به دنیای مانهوا خوش آمدید</p>
+      <h1>ManhwaHub</h1>
+      <span>دنیایی از داستان‌ها و جهان‌های فانتزی</span>
+    </div>
+  </section>
+
+  <section class="search-panel" id="search-panel" hidden aria-label="جستجوی آثار">
+    <div class="search-panel-head"><label for="site-search">جستجوی آثار</label><button id="search-close" class="icon-button" type="button" aria-label="بستن جستجو">×</button></div>
+    <input id="site-search" type="search" placeholder="نام فارسی، انگلیسی یا نام جایگزین..." autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </section>
+
+  <main class="home-container">
+    <section class="home-section favorites-section" id="continue-section" hidden>
+      <div class="section-title"><div><span class="eyebrow">کتابخانه شخصی</span><h2>ادامه مطالعه</h2></div></div>
+      <div id="continue-list" class="manhwa-grid continue-grid"></div>
+    </section>
+
+    <section class="home-section catalog-home-section" aria-labelledby="all-works-title">
+      <div class="section-title catalog-section-heading"><div><span class="eyebrow">کتابخانه ManhwaHub</span><h2 id="all-works-title">مانهواها</h2></div></div>
+      <div id="all-manhwa-list" class="manhwa-grid"></div>
+    </section>
+
+    <section class="home-section newest-chapters-section" id="newest-chapters-section" aria-labelledby="newest-chapters-title">
+      <div class="section-title"><div><span class="eyebrow">تازه‌های کتابخانه</span><h2 id="newest-chapters-title">جدیدترین چپترها</h2></div></div>
+      <div id="newest-chapters-list" class="newest-chapters-list"></div>
+      <p id="newest-chapters-empty" class="muted empty-state">هنوز زمان اضافه‌شدن چپتری به کتابخانه ثبت نشده است.</p>
+    </section>
+
+    <section class="home-section popular-section" id="popular-section" aria-labelledby="popular-title">
+      <div class="section-title"><div><span class="eyebrow">بر پایه بازدید واقعی</span><h2 id="popular-title">پربازدیدترین آثار</h2></div></div>
+      <div id="popular-manhwa-list" class="manhwa-grid"></div>
+      <p id="popular-empty" class="muted empty-state">برای نمایش رتبه‌بندی واقعی، اتصال آمار بازدید در تنظیمات سرویس لازم است.</p>
+    </section>
+
+    <section class="home-section updates-section" aria-labelledby="updates-title">
+      <div class="section-title slider-heading"><div><span class="eyebrow">تازه‌های کتابخانه</span><h2 id="updates-title">آخرین به‌روزرسانی‌ها</h2></div><div class="slider-controls">
+        <button class="icon-button" id="updates-prev" type="button" aria-label="حرکت به آثار قبلی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <button class="icon-button" id="updates-next" type="button" aria-label="حرکت به آثار بعدی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+      </div></div>
+      <div id="updated-manhwa-list" class="updates-slider" tabindex="0" aria-label="اسلایدر آخرین به‌روزرسانی‌ها"></div>
+      <p class="muted empty-updates" id="updates-empty">هنوز زمان به‌روزرسانی معتبری ثبت نشده است.</p>
+    </section>
+  </main>
+
+  <footer class="main-footer"><p>ManhwaHub</p></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="backend-config.js?v=8.1.0"></script><script src="backend.js?v=8.1.0"></script>
+  <script src="site-config.js?v=8.1.0"></script>
+  <script src="app.js?v=8.1.0"></script>
+</body>
+</html>
