@@ -1,0 +1,1359 @@
+/* ==================================================
+   RESET
+================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    background: #09090d;
+
+    color: #f4f4f5;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.main-header {
+
+    background: #111119;
+
+    border-bottom:
+        1px solid #242432;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+}
+
+
+.header-container {
+
+    width: min(
+        1100px,
+        92%
+    );
+
+    margin: auto;
+
+    min-height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.site-logo {
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+
+.site-logo span {
+
+    color: #743cff;
+
+}
+
+
+.main-nav {
+
+    display: flex;
+
+    gap: 25px;
+
+}
+
+
+.main-nav a {
+
+    color: #ddd;
+
+    text-decoration: none;
+
+    transition: .2s;
+
+}
+
+
+.main-nav a:hover {
+
+    color: #8a55ff;
+
+}
+
+
+
+/* ==================================================
+   HERO
+================================================== */
+
+.hero-section {
+
+    min-height: 300px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #20134a,
+            #09090d 65%
+        );
+
+}
+
+
+.hero-content h1 {
+
+    font-size:
+        clamp(
+            42px,
+            8vw,
+            75px
+        );
+
+    margin: 5px 0;
+
+}
+
+
+.hero-content p {
+
+    color: #bca8ff;
+
+    font-size: 20px;
+
+}
+
+
+.hero-content span {
+
+    color: #aaa;
+
+}
+
+
+
+/* ==================================================
+   CONTAINERS
+================================================== */
+
+.home-container,
+.details-container,
+.reader-container {
+
+    width: min(
+        1100px,
+        92%
+    );
+
+    margin: auto;
+
+}
+
+
+.home-section {
+
+    margin: 60px 0;
+
+}
+
+
+.section-title {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+.section-title h2 {
+
+    font-size: 30px;
+
+}
+
+
+
+/* ==================================================
+   BEST MANHWA
+================================================== */
+
+.best-manhwa-list {
+
+    display: flex;
+
+    gap: 20px;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    padding: 10px;
+
+    scroll-behavior: smooth;
+
+}
+
+
+.best-manhwa-list::-webkit-scrollbar {
+
+    height: 5px;
+
+}
+
+
+.best-manhwa-list::-webkit-scrollbar-thumb {
+
+    background: #743cff;
+
+    border-radius: 20px;
+
+}
+
+
+/* ==================================================
+   MANHWA GRID
+================================================== */
+
+.manhwa-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(
+                180px,
+                1fr
+            )
+        );
+
+    gap: 22px;
+
+}
+
+
+.manhwa-card {
+
+    display: block;
+
+    background: #171720;
+
+    border:
+        1px solid #252534;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    text-decoration: none;
+
+    color: white;
+
+    transition:
+        transform .25s,
+        border-color .25s;
+
+}
+
+
+.best-manhwa-list
+.manhwa-card {
+
+    min-width: 190px;
+
+    width: 190px;
+
+}
+
+
+.manhwa-card:hover {
+
+    transform:
+        translateY(-6px);
+
+    border-color:
+        #743cff;
+
+}
+
+
+.manhwa-cover {
+
+    width: 100%;
+
+    height: 270px;
+
+    background: #191923;
+
+    overflow: hidden;
+
+}
+
+
+.manhwa-cover img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+.manhwa-card-info {
+
+    padding: 15px;
+
+    text-align: center;
+
+}
+
+
+.manhwa-card-info h3 {
+
+    font-size: 18px;
+
+}
+
+
+.manhwa-card-info p {
+
+    color: #aaa;
+
+    font-size: 14px;
+
+}
+
+
+
+/* ==================================================
+   GENRES
+================================================== */
+
+.genres-section {
+
+    text-align: center;
+
+}
+
+
+.genre-list {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 12px;
+
+}
+
+
+.genre-button {
+
+    border: 1px solid #6633dd;
+
+    background: #171720;
+
+    color: white;
+
+    padding:
+        10px 20px;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+
+.genre-button:hover {
+
+    background: #743cff;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+
+/* ==================================================
+   DETAILS
+================================================== */
+
+.details-container {
+
+    text-align: center;
+
+    padding:
+        50px 0 80px;
+
+}
+
+
+.details-cover {
+
+    width: 280px;
+
+    height: 400px;
+
+    margin:
+        0 auto 35px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    background: #191923;
+
+    box-shadow:
+        0 15px 40px
+        rgba(
+            0,
+            0,
+            0,
+            .4
+        );
+
+}
+
+
+.details-cover img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+.details-container > h1 {
+
+    font-size: 42px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.details-info {
+
+    color: #bbb;
+
+    margin-bottom: 35px;
+
+}
+
+
+.details-info p {
+
+    margin: 8px 0;
+
+}
+
+
+.details-genres {
+
+    margin-top: 12px;
+
+}
+
+
+#details-genres {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 8px;
+
+}
+
+
+#details-genres span {
+
+    background: #201734;
+
+    border: 1px solid #6633dd;
+
+    padding:
+        4px 12px;
+
+    border-radius: 20px;
+
+    color: #cbb8ff;
+
+}
+
+
+.description-box {
+
+    max-width: 800px;
+
+    margin:
+        0 auto 35px;
+
+    color: #ccc;
+
+}
+
+
+.description-box h2 {
+
+    color: white;
+
+    margin-bottom: 10px;
+
+}
+
+
+.start-reading-button {
+
+    display: inline-block;
+
+    background:
+        linear-gradient(
+            135deg,
+            #743cff,
+            #925cff
+        );
+
+    color: white;
+
+    text-decoration: none;
+
+    padding:
+        14px 55px;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(
+            116,
+            60,
+            255,
+            .25
+        );
+
+}
+
+
+.chapters-section {
+
+    margin-top: 55px;
+
+}
+
+
+.chapters-section h2 {
+
+    font-size: 32px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.chapters-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    max-width: 500px;
+
+    margin: auto;
+
+}
+
+
+.chapter-item {
+
+    background: #171720;
+
+    border:
+        1px solid #292938;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    color: white;
+
+    text-decoration: none;
+
+    transition: .2s;
+
+}
+
+
+.chapter-item:hover {
+
+    background: #743cff;
+
+}
+
+
+.details-back-button {
+
+    display: inline-block;
+
+    margin-top: 35px;
+
+    color: #aaa;
+
+    text-decoration: none;
+
+}
+
+
+
+/* ==================================================
+   READER
+================================================== */
+
+.reader-container {
+
+    text-align: center;
+
+    padding:
+        45px 0 80px;
+
+}
+
+
+.reader-container > h1 {
+
+    font-size: 42px;
+
+}
+
+
+.reader-container > h2 {
+
+    color: #aaa;
+
+    margin-bottom: 30px;
+
+}
+
+
+.reader-images {
+
+    width: 100%;
+
+}
+
+
+.chapter-image {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 900px;
+
+    height: auto;
+
+    margin: 0 auto;
+
+}
+
+
+.reader-navigation {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 40px;
+
+}
+
+
+.reader-button {
+
+    display: inline-block;
+
+    padding:
+        12px 25px;
+
+    border-radius: 12px;
+
+    background: #743cff;
+
+    color: white;
+
+    text-decoration: none;
+
+}
+
+
+.reader-button.secondary {
+
+    background: #1b1b25;
+
+    border:
+        1px solid #30303d;
+
+}
+
+
+.chapter-end {
+
+    margin:
+        50px auto;
+
+    max-width: 600px;
+
+    padding: 30px;
+
+    background: #171720;
+
+    border:
+        1px solid #2b2b3a;
+
+    border-radius: 18px;
+
+}
+
+
+.chapter-end h2 {
+
+    margin-bottom: 10px;
+
+}
+
+
+.chapter-end p {
+
+    color: #aaa;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+/* ==================================================
+   READER ERROR
+================================================== */
+
+.reader-error {
+
+    max-width: 650px;
+
+    margin: 50px auto;
+
+    padding: 30px;
+
+    border:
+        1px solid #49304b;
+
+    border-radius: 18px;
+
+    background: #171720;
+
+}
+
+
+.reader-error h2 {
+
+    color: #ff6b6b;
+
+}
+
+
+.reader-error code {
+
+    display: block;
+
+    direction: ltr;
+
+    word-break: break-all;
+
+    margin: 20px 0;
+
+    padding: 15px;
+
+    background: #09090d;
+
+    color: #b58cff;
+
+    border-radius: 10px;
+
+}
+
+
+
+/* ==================================================
+   AD PLACEHOLDER
+================================================== */
+
+.ad-placeholder {
+
+    max-width: 900px;
+
+    min-height: 90px;
+
+    margin:
+        25px auto;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border:
+        1px dashed #44445a;
+
+    background: #111119;
+
+    color: #777;
+
+    border-radius: 12px;
+
+}
+
+
+.interstitial-ad {
+
+    width: min(
+        700px,
+        90%
+    );
+
+    height: 100px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border:
+        1px dashed #555;
+
+    color: #777;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+/* ==================================================
+   THREE DOT MENU
+================================================== */
+
+.scroll-menu-button {
+
+    position: fixed;
+
+    bottom: 25px;
+
+    left: 25px;
+
+    width: 48px;
+
+    height: 48px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #743cff;
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    display: none;
+
+    z-index: 2000;
+
+}
+
+
+.scroll-menu-button.show {
+
+    display: block;
+
+}
+
+
+.scroll-menu {
+
+    position: fixed;
+
+    bottom: 82px;
+
+    left: 25px;
+
+    background: #171720;
+
+    border:
+        1px solid #333343;
+
+    border-radius: 12px;
+
+    padding: 8px;
+
+    display: none;
+
+    z-index: 2000;
+
+}
+
+
+.scroll-menu.show {
+
+    display: block;
+
+}
+
+
+.scroll-menu button {
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    padding:
+        10px 15px;
+
+    cursor: pointer;
+
+}
+
+
+
+/* ==================================================
+   INTERSTITIAL
+================================================== */
+
+.interstitial-body {
+
+    background: #020203;
+
+    min-height: 100vh;
+
+}
+
+
+.interstitial {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 30px;
+
+    background: #020203;
+
+    transition:
+        background 1s,
+        filter 1s;
+
+}
+
+
+.interstitial.ready {
+
+    background:
+        radial-gradient(
+            circle,
+            #21124d,
+            #09090d
+        );
+
+}
+
+
+.transfer-box {
+
+    width: min(
+        600px,
+        95%
+    );
+
+    padding: 35px;
+
+    text-align: center;
+
+    background: #111119;
+
+    border:
+        1px solid #29293a;
+
+    border-radius: 20px;
+
+}
+
+
+.transfer-loader {
+
+    width: 60px;
+
+    height: 60px;
+
+    margin:
+        0 auto 20px;
+
+    border:
+        5px solid #333;
+
+    border-top-color:
+        #743cff;
+
+    border-radius: 50%;
+
+    animation:
+        spin 1s linear infinite;
+
+}
+
+
+@keyframes spin {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+
+}
+
+
+.transfer-box h1 {
+
+    color: #ddd;
+
+}
+
+
+.transfer-box p {
+
+    color: #999;
+
+}
+
+
+.progress-container {
+
+    height: 8px;
+
+    background: #292936;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin:
+        25px 0;
+
+}
+
+
+.progress {
+
+    width: 0;
+
+    height: 100%;
+
+    background: #743cff;
+
+    transition:
+        width .9s linear;
+
+}
+
+
+.continue-button {
+
+    display: inline-block;
+
+    padding:
+        12px 30px;
+
+    border-radius: 12px;
+
+    background: #743cff;
+
+    color: white;
+
+    text-decoration: none;
+
+    opacity: 1;
+
+    transition: .3s;
+
+}
+
+
+.continue-button.disabled {
+
+    opacity: .25;
+
+    cursor: not-allowed;
+
+}
+
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+.main-footer {
+
+    background: #111119;
+
+    border-top:
+        1px solid #242432;
+
+    text-align: center;
+
+    padding:
+        25px;
+
+    color: #777;
+
+}
+
+
+
+/* ==================================================
+   NOT FOUND
+================================================== */
+
+.not-found {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 20px;
+
+}
+
+
+.not-found a {
+
+    color: #a47cff;
+
+}
+
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 600px) {
+
+
+    .header-container {
+
+        min-height: 60px;
+
+    }
+
+
+    .site-logo {
+
+        font-size: 23px;
+
+    }
+
+
+    .main-nav {
+
+        gap: 12px;
+
+        font-size: 14px;
+
+    }
+
+
+    .hero-section {
+
+        min-height: 250px;
+
+    }
+
+
+    .hero-content h1 {
+
+        font-size: 45px;
+
+    }
+
+
+    .manhwa-grid {
+
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+
+        gap: 12px;
+
+    }
+
+
+    .manhwa-cover {
+
+        height: 230px;
+
+    }
+
+
+    .best-manhwa-list
+    .manhwa-card {
+
+        min-width: 170px;
+
+        width: 170px;
+
+    }
+
+
+    .best-manhwa-list
+    .manhwa-cover {
+
+        height: 240px;
+
+    }
+
+
+    .details-cover {
+
+        width: 250px;
+
+        height: 360px;
+
+    }
+
+
+    .details-container > h1 {
+
+        font-size: 32px;
+
+    }
+
+
+    .reader-container > h1 {
+
+        font-size: 32px;
+
+    }
+
+
+    .reader-navigation {
+
+        flex-direction: column;
+
+    }
+
+
+    .reader-button {
+
+        width: 100%;
+
+    }
+
+
+    .chapter-image {
+
+        width: 100%;
+
+    }
+
+
+}
